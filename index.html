@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .typing-animation {
+            border-right: 2px solid;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: currentColor; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0f0f23, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .dark .gradient-bg {
+            background: linear-gradient(-45deg, #000011, #0f0f23, #1a1a2e, #16213e);
+        }
+        
+        .space-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .space-stars-small {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .space-section {
+            color: white;
+        }
+        
+        .space-section h2,
+        .space-section h3,
+        .space-section h4,
+        .space-section p,
+        .space-section span,
+        .space-section label {
+            color: white !important;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+        
+        .star.small {
+            width: 1px;
+            height: 1px;
+        }
+        
+        .star.medium {
+            width: 2px;
+            height: 2px;
+        }
+        
+        .star.large {
+            width: 3px;
+            height: 3px;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #fff, #87ceeb);
+            border-radius: 50%;
+            animation: shoot 3s linear infinite;
+        }
+        
+        .shooting-star::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 300px;
+            height: 1px;
+            background: linear-gradient(to left, transparent, rgba(255,255,255,0.8), transparent);
+            transform: translateY(-50%);
+        }
+        
+        @keyframes shoot {
+            0% {
+                transform: translateX(-100px) translateY(100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(calc(100vw + 300px)) translateY(-100px);
+                opacity: 0;
+            }
+        }
+        
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .nebula.purple {
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.4) 0%, transparent 70%);
+        }
+        
+        .nebula.blue {
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, transparent 70%);
+        }
+        
+        .nebula.pink {
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, transparent 70%);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+        
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease;
+        }
+        
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(147, 51, 234, 0.3), 0 0 30px rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(147, 51, 234, 0.5);
+        }
+        
+        .dark .project-card:hover {
+            box-shadow: 0 20px 40px rgba(147, 51, 234, 0.3), 0 0 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.15) !important;
+            border: 1px solid rgba(147, 51, 234, 0.4);
+            box-shadow: 0 8px 32px rgba(147, 51, 234, 0.2);
+        }
+        
+        .skill-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .dark-mode-toggle {
+            transition: all 0.3s ease;
+        }
+        
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .dark .particle {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="text-lg sm:text-xl font-bold">Portfolio</div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#about" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Contact</a>
+                <button id="darkModeToggle" class="dark-mode-toggle p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600">
+                    <svg class="w-5 h-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden flex items-center space-x-3">
+                <button id="darkModeToggleMobile" class="dark-mode-toggle p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600">
+                    <svg class="w-4 h-4 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+                <button id="mobileMenuToggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-700">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#about" class="block py-2 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" class="block py-2 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" class="block py-2 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#contact" class="block py-2 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative gradient-bg">
+        <div class="space-stars" id="spaceStars"></div>
+        <div id="shootingStars"></div>
+        <div id="nebulas"></div>
+        <div class="text-center z-10 px-6">
+            <div class="w-32 h-32 mx-auto mb-8 rounded-full bg-white/20 dark:bg-black/20 backdrop-blur-sm flex items-center justify-center">
+                <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 text-white text-center">Nguyễn Văn A</h1>
+            <p class="text-lg sm:text-xl md:text-2xl mb-8 text-white/90 text-center px-4">Software Engineer | Problem Solver | Tech Enthusiast</p>
+            <div class="text-base sm:text-lg md:text-xl text-white/80 mb-8 text-center px-4">
+                <span>I build with: </span>
+                <span id="typingText" class="typing-animation font-mono text-cyan-300"></span>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 px-4">
+                <a href="#projects" class="bg-white/20 hover:bg-white/30 text-white px-6 sm:px-8 py-3 rounded-full backdrop-blur-sm transition-all duration-300 hover:scale-105 text-center">
+                    View My Work
+                </a>
+                <a href="#contact" class="border-2 border-white/30 hover:bg-white/10 text-white px-6 sm:px-8 py-3 rounded-full backdrop-blur-sm transition-all duration-300 hover:scale-105 text-center">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative overflow-hidden space-section">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 dark:from-gray-900 dark:via-blue-900/20 dark:to-purple-900/20"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(120,119,198,0.3),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.1),transparent_50%)]"></div>
+        <div class="space-stars-small" id="aboutStars"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="slide-left">
+                    <h2 class="text-4xl font-bold mb-6">About Me</h2>
+                    <p class="text-lg mb-6 text-gray-600 dark:text-gray-300">
+                        Tôi là một Software Engineer với 3+ năm kinh nghiệm trong việc phát triển ứng dụng web scalable. 
+                        Đam mê công nghệ và luôn tìm kiếm những giải pháp sáng tạo cho các vấn đề phức tạp.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-3 h-3 bg-blue-600 dark:bg-cyan-400 rounded-full"></div>
+                            <span>🎓 Computer Science - Đại học Bách Khoa</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-3 h-3 bg-blue-600 dark:bg-cyan-400 rounded-full"></div>
+                            <span>💼 Senior Developer tại TechCorp</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-3 h-3 bg-blue-600 dark:bg-cyan-400 rounded-full"></div>
+                            <span>☕ Coffee enthusiast & night owl coder</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-right">
+                    <div class="glass-card p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">Experience Timeline</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-4 h-4 bg-blue-600 dark:bg-cyan-400 rounded-full mt-1"></div>
+                                <div>
+                                    <h4 class="font-semibold">Senior Software Engineer</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">TechCorp • 2022 - Present</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-4 h-4 bg-gray-400 rounded-full mt-1"></div>
+                                <div>
+                                    <h4 class="font-semibold">Full Stack Developer</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">StartupXYZ • 2020 - 2022</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-4 h-4 bg-gray-400 rounded-full mt-1"></div>
+                                <div>
+                                    <h4 class="font-semibold">Junior Developer</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">WebAgency • 2019 - 2020</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative overflow-hidden space-section">
+        <div class="absolute inset-0 bg-gradient-to-tr from-indigo-900 via-purple-800 to-pink-900 dark:from-gray-800 dark:via-emerald-900/10 dark:to-teal-900/10"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(34,197,94,0.2),transparent_50%)] dark:bg-[radial-gradient(circle_at_70%_80%,rgba(6,182,212,0.1),transparent_50%)]"></div>
+        <div class="space-stars-small" id="skillsStars"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 fade-in">Tech Stack</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <div class="fade-in">
+                    <h3 class="text-xl font-semibold mb-6 text-blue-600 dark:text-cyan-400">Frontend</h3>
+                    <div class="space-y-4">
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">⚛️</span>
+                            <span>React.js</span>
+                        </div>
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">🟢</span>
+                            <span>Vue.js</span>
+                        </div>
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">🎨</span>
+                            <span>Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-xl font-semibold mb-6 text-blue-600 dark:text-cyan-400">Backend</h3>
+                    <div class="space-y-4">
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">🟩</span>
+                            <span>Node.js</span>
+                        </div>
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">🐍</span>
+                            <span>Python</span>
+                        </div>
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">🗄️</span>
+                            <span>PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-xl font-semibold mb-6 text-blue-600 dark:text-cyan-400">Cloud & DevOps</h3>
+                    <div class="space-y-4">
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">☁️</span>
+                            <span>AWS</span>
+                        </div>
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">🐳</span>
+                            <span>Docker</span>
+                        </div>
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">🔧</span>
+                            <span>Kubernetes</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <h3 class="text-xl font-semibold mb-6 text-blue-600 dark:text-cyan-400">Tools</h3>
+                    <div class="space-y-4">
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">📱</span>
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">🚀</span>
+                            <span>CI/CD</span>
+                        </div>
+                        <div class="skill-icon flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 cursor-pointer">
+                            <span class="text-2xl">📊</span>
+                            <span>Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative overflow-hidden space-section">
+        <div class="absolute inset-0 bg-gradient-to-bl from-purple-900 via-blue-900 to-indigo-900 dark:from-gray-900 dark:via-rose-900/10 dark:to-orange-900/10"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(244,63,94,0.2),transparent_50%)] dark:bg-[radial-gradient(circle_at_20%_50%,rgba(251,146,60,0.1),transparent_50%)]"></div>
+        <div class="space-stars-small" id="projectsStars"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 fade-in">Featured Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="project-card bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <span class="text-4xl">🛒</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Full-stack e-commerce solution với React, Node.js và PostgreSQL</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">React</span>
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs rounded">Node.js</span>
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded">PostgreSQL</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-blue-600 dark:text-cyan-400 hover:underline">Live Demo</a>
+                            <a href="#" class="text-gray-600 dark:text-gray-300 hover:underline">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                        <span class="text-4xl">📊</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Analytics Dashboard</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Real-time dashboard với Vue.js và D3.js cho data visualization</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs rounded">Vue.js</span>
+                            <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 text-xs rounded">D3.js</span>
+                            <span class="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs rounded">Redis</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-blue-600 dark:text-cyan-400 hover:underline">Live Demo</a>
+                            <a href="#" class="text-gray-600 dark:text-gray-300 hover:underline">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-white dark:bg-gray-700 rounded-2xl overflow-hidden shadow-lg fade-in">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <span class="text-4xl">🤖</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">AI Chatbot</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Intelligent chatbot sử dụng Python, FastAPI và OpenAI API</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-xs rounded">Python</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">FastAPI</span>
+                            <span class="px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 text-xs rounded">OpenAI</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-blue-600 dark:text-cyan-400 hover:underline">Live Demo</a>
+                            <a href="#" class="text-gray-600 dark:text-gray-300 hover:underline">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative overflow-hidden space-section">
+        <div class="absolute inset-0 bg-gradient-to-tr from-slate-900 via-indigo-900 to-purple-900 dark:from-gray-800 dark:via-violet-900/10 dark:to-indigo-900/10"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(139,92,246,0.3),transparent_50%)] dark:bg-[radial-gradient(circle_at_50%_20%,rgba(99,102,241,0.1),transparent_50%)]"></div>
+        <div class="space-stars-small" id="contactStars"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 fade-in">Get In Touch</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                <div class="slide-left">
+                    <h3 class="text-2xl font-bold mb-6">Let's Work Together</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-8">
+                        Tôi luôn sẵn sàng thảo luận về các dự án thú vị và cơ hội hợp tác. 
+                        Hãy liên hệ để chúng ta có thể tạo ra điều gì đó tuyệt vời!
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">📧</span>
+                            <span>contact@example.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">💼</span>
+                            <a href="#" class="text-blue-600 dark:text-cyan-400 hover:underline">LinkedIn Profile</a>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">🐙</span>
+                            <a href="#" class="text-blue-600 dark:text-cyan-400 hover:underline">GitHub Profile</a>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">📄</span>
+                            <a href="#" class="text-blue-600 dark:text-cyan-400 hover:underline">Download CV</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-right">
+                    <form class="glass-card p-8 rounded-2xl shadow-lg space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Tên của bạn</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-cyan-400 focus:border-transparent bg-white dark:bg-gray-800" placeholder="Nhập tên của bạn">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-cyan-400 focus:border-transparent bg-white dark:bg-gray-800" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Tin nhắn</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:focus:ring-cyan-400 focus:border-transparent bg-white dark:bg-gray-800" placeholder="Hãy chia sẻ ý tưởng của bạn..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 dark:bg-cyan-500 hover:bg-blue-700 dark:hover:bg-cyan-600 text-white py-3 rounded-lg transition-colors duration-300 font-medium">
+                            Gửi tin nhắn
+                        </button>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 text-center">
+                            <strong>Demo:</strong> Form này chỉ để minh họa giao diện
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 relative overflow-hidden border-t border-purple-500/30 dark:border-gray-700 space-section">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-purple-900 to-indigo-900 dark:from-gray-900 dark:via-slate-900 dark:to-gray-800"></div>
+        <div class="space-stars-small" id="footerStars"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <p class="text-gray-600 dark:text-gray-300">
+                Made with ❤️ by Nguyễn Văn A • © 2024
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.classList.add('dark');
+        }
+        
+        function toggleDarkMode() {
+            html.classList.toggle('dark');
+            const theme = html.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        }
+        
+        darkModeToggle?.addEventListener('click', toggleDarkMode);
+        darkModeToggleMobile?.addEventListener('click', toggleDarkMode);
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Typing animation
+        const texts = ['JavaScript', 'Python', 'React.js', 'Node.js', 'AWS', 'Docker', 'PostgreSQL'];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+        
+        function typeText() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = isDeleting ? 50 : 100;
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(typeText, typeSpeed);
+        }
+        
+        typeText();
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all animation elements
+        document.querySelectorAll('.fade-in, .slide-left, .slide-right').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Create space environment
+        function createSpaceEnvironment() {
+            createStars();
+            createShootingStars();
+            createNebulas();
+            createSectionStars();
+        }
+        
+        function createStars() {
+            const starsContainer = document.getElementById('spaceStars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                const size = Math.random();
+                
+                if (size < 0.7) {
+                    star.className = 'star small';
+                } else if (size < 0.9) {
+                    star.className = 'star medium';
+                } else {
+                    star.className = 'star large';
+                }
+                
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        function createShootingStars() {
+            const shootingStarsContainer = document.getElementById('shootingStars');
+            
+            function addShootingStar() {
+                const shootingStar = document.createElement('div');
+                shootingStar.className = 'shooting-star';
+                shootingStar.style.top = Math.random() * 50 + '%';
+                shootingStar.style.left = '-100px';
+                shootingStar.style.animationDelay = '0s';
+                shootingStar.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                shootingStarsContainer.appendChild(shootingStar);
+                
+                setTimeout(() => {
+                    if (shootingStar.parentNode) {
+                        shootingStar.parentNode.removeChild(shootingStar);
+                    }
+                }, 4000);
+            }
+            
+            // Create shooting stars at random intervals
+            setInterval(addShootingStar, Math.random() * 3000 + 2000);
+            
+            // Create initial shooting star
+            setTimeout(addShootingStar, 1000);
+        }
+        
+        function createNebulas() {
+            const nebulasContainer = document.getElementById('nebulas');
+            const nebulaTypes = ['purple', 'blue', 'pink'];
+            
+            for (let i = 0; i < 3; i++) {
+                const nebula = document.createElement('div');
+                nebula.className = `nebula ${nebulaTypes[i]}`;
+                nebula.style.width = (Math.random() * 300 + 200) + 'px';
+                nebula.style.height = (Math.random() * 300 + 200) + 'px';
+                nebula.style.left = Math.random() * 100 + '%';
+                nebula.style.top = Math.random() * 100 + '%';
+                nebula.style.animationDelay = Math.random() * 20 + 's';
+                nebula.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                
+                nebulasContainer.appendChild(nebula);
+            }
+        }
+        
+        function createSectionStars() {
+            const sections = ['aboutStars', 'skillsStars', 'projectsStars', 'contactStars', 'footerStars'];
+            
+            sections.forEach(sectionId => {
+                const container = document.getElementById(sectionId);
+                if (container) {
+                    const starCount = 30;
+                    
+                    for (let i = 0; i < starCount; i++) {
+                        const star = document.createElement('div');
+                        const size = Math.random();
+                        
+                        if (size < 0.8) {
+                            star.className = 'star small';
+                        } else {
+                            star.className = 'star medium';
+                        }
+                        
+                        star.style.left = Math.random() * 100 + '%';
+                        star.style.top = Math.random() * 100 + '%';
+                        star.style.animationDelay = Math.random() * 3 + 's';
+                        star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                        
+                        container.appendChild(star);
+                    }
+                }
+            });
+        }
+        
+        createSpaceEnvironment();
+        
+        // Form submission (demo)
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Demo: Cảm ơn bạn đã gửi tin nhắn! Trong thực tế, form này sẽ được xử lý bởi backend.');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'979cf72a1161f8f8',t:'MTc1Njk4MzQ0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
